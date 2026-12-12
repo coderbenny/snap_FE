@@ -24,9 +24,7 @@ export async function POST(req) {
   } catch (err) {
     const status = err.response?.status || 500;
     const message =
-      err.response?.data?.error?.message ||
-      err.response?.data?.error ||
-      'Invalid coupon code';
+      err.response?.data?.error?.message || err.response?.data?.error || 'Invalid coupon code';
     return NextResponse.json({ error: message }, { status });
   }
 }

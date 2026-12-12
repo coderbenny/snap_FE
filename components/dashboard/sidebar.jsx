@@ -101,9 +101,7 @@ function SidebarBody({ user, onNavigate }) {
 
       {/* Footer — always visible regardless of nav overflow */}
       <div className="shrink-0 border-t border-border p-3 space-y-0.5">
-        {user.isAdmin && (
-          <AdminNavLink onClick={onNavigate} />
-        )}
+        {user.isAdmin && <AdminNavLink onClick={onNavigate} />}
         <div className="truncate px-3 py-1 text-xs text-muted-foreground">{user.email}</div>
         <ThemeToggle />
         <button

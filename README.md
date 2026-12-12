@@ -10,16 +10,16 @@ The official web client for **Snapit** — a universal clipboard sync system. Th
 
 ## Features
 
-| Area | What it does |
-|---|---|
-| **Landing page** | Marketing home, feature highlights, and call-to-action |
-| **Pricing** | Plan comparison with Paystack-powered upgrade flow |
-| **Blog** | MDX-powered articles served from `content/` |
-| **Auth** | Email/password login and registration backed by the SNAP API |
-| **Dashboard** | Paginated clipboard history with search, filter, and copy-to-clipboard |
-| **Devices** | View all linked devices and revoke access tokens individually |
-| **Team snippets** | Create, share, and manage snippets across a team workspace |
-| **Billing** | Upgrade plan, view invoice history, manage subscription |
+| Area              | What it does                                                           |
+| ----------------- | ---------------------------------------------------------------------- |
+| **Landing page**  | Marketing home, feature highlights, and call-to-action                 |
+| **Pricing**       | Plan comparison with Paystack-powered upgrade flow                     |
+| **Blog**          | MDX-powered articles served from `content/`                            |
+| **Auth**          | Email/password login and registration backed by the SNAP API           |
+| **Dashboard**     | Paginated clipboard history with search, filter, and copy-to-clipboard |
+| **Devices**       | View all linked devices and revoke access tokens individually          |
+| **Team snippets** | Create, share, and manage snippets across a team workspace             |
+| **Billing**       | Upgrade plan, view invoice history, manage subscription                |
 
 All dashboard content is **decrypted in the browser** — the Snapit server never sees plaintext clipboard data.
 
@@ -79,12 +79,12 @@ npm start
 
 Create a `.env.local` file in this directory (never commit it). All variables prefixed with `NEXT_PUBLIC_` are exposed to the browser bundle; the rest are server-only.
 
-| Variable | Required | Description |
-|---|---|---|
-| `API_URL` | Yes | Base URL of the Snapit Flask backend (server-side only), e.g. `http://localhost:5559/snap` |
-| `SESSION_SECRET` | Yes | Random string of at least 32 characters used to sign iron-session cookies |
-| `NEXT_PUBLIC_SITE_URL` | Yes | Public URL of this web app, used for canonical links and OG tags, e.g. `https://snapit.ink` |
-| `NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY` | Yes | Paystack publishable key — safe to expose, used by the Paystack inline checkout in the browser |
+| Variable                          | Required | Description                                                                                    |
+| --------------------------------- | -------- | ---------------------------------------------------------------------------------------------- |
+| `API_URL`                         | Yes      | Base URL of the Snapit Flask backend (server-side only), e.g. `http://localhost:5559/snap`     |
+| `SESSION_SECRET`                  | Yes      | Random string of at least 32 characters used to sign iron-session cookies                      |
+| `NEXT_PUBLIC_SITE_URL`            | Yes      | Public URL of this web app, used for canonical links and OG tags, e.g. `https://snapit.ink`    |
+| `NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY` | Yes      | Paystack publishable key — safe to expose, used by the Paystack inline checkout in the browser |
 
 Generate a strong session secret:
 
@@ -145,12 +145,12 @@ client/
 
 Snapit is split across separate repositories. The web client talks to the Flask backend:
 
-| Repo | Role |
-|---|---|
-| [snap_FE](https://github.com/coderbenny/snap_FE) | **This repo** — Next.js web app |
-| [snap_BE](https://github.com/coderbenny/snap_BE) | Flask REST API, SSE event stream, WebSocket file-transfer relay |
-| [snap_PC](https://github.com/coderbenny/snap_PC) | Flutter desktop app (macOS) |
-| [snap_mobile](https://github.com/coderbenny/snap_mobile) | Flutter Android app |
+| Repo                                                     | Role                                                            |
+| -------------------------------------------------------- | --------------------------------------------------------------- |
+| [snap_FE](https://github.com/coderbenny/snap_FE)         | **This repo** — Next.js web app                                 |
+| [snap_BE](https://github.com/coderbenny/snap_BE)         | Flask REST API, SSE event stream, WebSocket file-transfer relay |
+| [snap_PC](https://github.com/coderbenny/snap_PC)         | Flutter desktop app (macOS)                                     |
+| [snap_mobile](https://github.com/coderbenny/snap_mobile) | Flutter Android app                                             |
 
 All clients authenticate via JWT tokens issued by `POST /snap/auth/login`. The web client stores the token in an encrypted iron-session cookie (HttpOnly, SameSite=Strict) rather than localStorage. Real-time events (sync, file transfer notifications, plan changes) are delivered to the browser via **Server-Sent Events** on the `/snap/events` endpoint.
 
@@ -180,14 +180,14 @@ Set `PORT` and all environment variables on your host before starting.
 
 ## Scripts
 
-| Script | Description |
-|---|---|
-| `npm run dev` | Start dev server with hot reload on port 3000 |
-| `npm run build` | Production build |
-| `npm start` | Serve the production build |
-| `npm run lint` | Run ESLint |
-| `npm run format` | Format all files with Prettier |
-| `npm run format:check` | Check formatting without writing changes |
+| Script                 | Description                                   |
+| ---------------------- | --------------------------------------------- |
+| `npm run dev`          | Start dev server with hot reload on port 3000 |
+| `npm run build`        | Production build                              |
+| `npm start`            | Serve the production build                    |
+| `npm run lint`         | Run ESLint                                    |
+| `npm run format`       | Format all files with Prettier                |
+| `npm run format:check` | Check formatting without writing changes      |
 
 ---
 

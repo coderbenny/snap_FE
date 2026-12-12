@@ -12,7 +12,11 @@ export async function POST(req) {
   }
 
   let body = {};
-  try { body = await req.json(); } catch { /* empty body */ }
+  try {
+    body = await req.json();
+  } catch {
+    /* empty body */
+  }
 
   const deviceId = req.headers.get('X-Device-ID') || '';
 

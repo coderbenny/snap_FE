@@ -58,8 +58,8 @@ export default function CrossPlatform() {
           <Lock className="size-5 shrink-0 text-primary" />
           <p className="text-sm text-muted-foreground">
             Every device syncs over{' '}
-            <span className="font-medium text-foreground">end-to-end encrypted</span> channels — your
-            clipboard is encrypted on-device before it ever leaves.
+            <span className="font-medium text-foreground">end-to-end encrypted</span> channels —
+            your clipboard is encrypted on-device before it ever leaves.
           </p>
         </div>
 

@@ -104,9 +104,7 @@ export default function ClipCard({ clip, onDelete }) {
                 {tag}
               </span>
             ))}
-            {clip.pinned && (
-              <Pin className="size-3 shrink-0 text-primary" />
-            )}
+            {clip.pinned && <Pin className="size-3 shrink-0 text-primary" />}
           </div>
         </div>
 
@@ -117,11 +115,7 @@ export default function ClipCard({ clip, onDelete }) {
             title="Copy"
             className="flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
           >
-            {copied ? (
-              <Check className="size-3.5 text-green-500" />
-            ) : (
-              <Copy className="size-3.5" />
-            )}
+            {copied ? <Check className="size-3.5 text-green-500" /> : <Copy className="size-3.5" />}
           </button>
           <button
             onClick={handleDelete}

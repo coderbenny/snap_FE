@@ -21,7 +21,9 @@ export default function AdminUsers() {
       .finally(() => setLoading(false));
   }, [page, search, planFilter]);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    load();
+  }, [load]);
 
   async function toggleActive(user) {
     setBusy((b) => ({ ...b, [user.id]: true }));
@@ -63,12 +65,18 @@ export default function AdminUsers() {
           type="text"
           placeholder="Search by email…"
           value={search}
-          onChange={(e) => { setSearch(e.target.value); setPage(1); }}
+          onChange={(e) => {
+            setSearch(e.target.value);
+            setPage(1);
+          }}
           style={{ maxWidth: 280 }}
         />
         <select
           value={planFilter}
-          onChange={(e) => { setPlanFilter(e.target.value); setPage(1); }}
+          onChange={(e) => {
+            setPlanFilter(e.target.value);
+            setPage(1);
+          }}
           style={{ maxWidth: 140 }}
         >
           <option value="">All plans</option>
@@ -77,7 +85,9 @@ export default function AdminUsers() {
           <option value="pro_ai">Pro + AI</option>
           <option value="team">Team</option>
         </select>
-        <button className="btn btn-ghost" onClick={load}>Refresh</button>
+        <button className="btn btn-ghost" onClick={load}>
+          Refresh
+        </button>
       </div>
 
       <div className="admin-card" style={{ padding: 0, overflow: 'hidden' }}>
@@ -101,10 +111,14 @@ export default function AdminUsers() {
                   <td>
                     <span style={{ fontWeight: 500 }}>{u.email}</span>
                     {u.is_admin && (
-                      <span className="badge badge-yellow" style={{ marginLeft: 6 }}>admin</span>
+                      <span className="badge badge-yellow" style={{ marginLeft: 6 }}>
+                        admin
+                      </span>
                     )}
                   </td>
-                  <td><PlanBadge tier={u.plan_tier} /></td>
+                  <td>
+                    <PlanBadge tier={u.plan_tier} />
+                  </td>
                   <td>
                     <span className={`badge ${u.is_active ? 'badge-green' : 'badge-red'}`}>
                       {u.is_active ? 'active' : 'disabled'}
@@ -177,5 +191,9 @@ function PlanBadge({ tier }) {
 
 function fmtDate(iso) {
   if (!iso) return '—';
-  return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  return new Date(iso).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  });
 }

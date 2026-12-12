@@ -3,12 +3,7 @@
 import { useState, useCallback, useRef } from 'react';
 import { Upload, Loader2, Check, X, Monitor, Laptop, Smartphone, Globe } from 'lucide-react';
 
-import {
-  listOtherDevices,
-  startTransfer,
-  sendFile,
-  cancelTransfer,
-} from '@/lib/transfer-client';
+import { listOtherDevices, startTransfer, sendFile, cancelTransfer } from '@/lib/transfer-client';
 
 // ── Helpers ────────────────────────────────────────────────────────────────
 
@@ -110,7 +105,10 @@ export default function TransferDropZone({ children }) {
 
       await sendFile(sid, pendingFile, {
         onProgress: (p) => setProgress(p),
-        onError: (msg) => { setErrorMsg(msg); setStep('error'); },
+        onError: (msg) => {
+          setErrorMsg(msg);
+          setStep('error');
+        },
       });
 
       setProgress(1);
@@ -124,7 +122,11 @@ export default function TransferDropZone({ children }) {
 
   async function handleCancel() {
     if (sessionId) {
-      try { await cancelTransfer(sessionId); } catch { /* ignore */ }
+      try {
+        await cancelTransfer(sessionId);
+      } catch {
+        /* ignore */
+      }
     }
     reset();
   }
@@ -145,9 +147,7 @@ export default function TransferDropZone({ children }) {
       {isDragging && (
         <div className="pointer-events-none absolute inset-0 z-40 flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-primary bg-primary/5 backdrop-blur-sm">
           <Upload className="size-10 text-primary" />
-          <p className="mt-3 text-sm font-medium text-primary">
-            Drop to send to a device
-          </p>
+          <p className="mt-3 text-sm font-medium text-primary">Drop to send to a device</p>
         </div>
       )}
 
@@ -174,9 +174,7 @@ export default function TransferDropZone({ children }) {
               />
             )}
             {step === 'done' && <_DoneView file={pendingFile} onClose={reset} />}
-            {step === 'error' && (
-              <_ErrorView message={errorMsg} onClose={reset} />
-            )}
+            {step === 'error' && <_ErrorView message={errorMsg} onClose={reset} />}
           </div>
         </div>
       )}
@@ -280,7 +278,10 @@ function _DoneView({ file, onClose }) {
       </div>
       <p className="text-base font-semibold text-foreground">Sent!</p>
       <p className="text-sm text-muted-foreground">{file?.name} delivered.</p>
-      <button onClick={onClose} className="mt-2 text-sm text-primary underline-offset-4 hover:underline">
+      <button
+        onClick={onClose}
+        className="mt-2 text-sm text-primary underline-offset-4 hover:underline"
+      >
         Close
       </button>
     </div>
@@ -295,7 +296,10 @@ function _ErrorView({ message, onClose }) {
       </div>
       <p className="text-base font-semibold text-foreground">Transfer failed</p>
       <p className="text-sm text-muted-foreground">{message}</p>
-      <button onClick={onClose} className="mt-2 text-sm text-primary underline-offset-4 hover:underline">
+      <button
+        onClick={onClose}
+        className="mt-2 text-sm text-primary underline-offset-4 hover:underline"
+      >
         Close
       </button>
     </div>

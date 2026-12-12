@@ -12,13 +12,14 @@ export async function POST(req) {
   }
 
   let body = {};
-  try { body = await req.json(); } catch { /* empty body is fine */ }
+  try {
+    body = await req.json();
+  } catch {
+    /* empty body is fine */
+  }
 
   try {
-    const res = await authedApi(session.accessToken).post(
-      '/billing/addon/file-transfer',
-      body,
-    );
+    const res = await authedApi(session.accessToken).post('/billing/addon/file-transfer', body);
     return NextResponse.json(res.data);
   } catch (err) {
     const status = err.response?.status || 500;

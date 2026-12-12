@@ -29,7 +29,9 @@ export default function AdminCoupons() {
       .finally(() => setLoading(false));
   }, []);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    load();
+  }, [load]);
 
   async function create() {
     setSaving(true);
@@ -84,9 +86,22 @@ export default function AdminCoupons() {
 
   return (
     <div>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 }}>
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          marginBottom: 20,
+        }}
+      >
         <h1 style={{ margin: 0, fontSize: 22, fontWeight: 700 }}>Coupons</h1>
-        <button className="btn btn-primary" onClick={() => { setShowCreate(true); setError(''); }}>
+        <button
+          className="btn btn-primary"
+          onClick={() => {
+            setShowCreate(true);
+            setError('');
+          }}
+        >
           + New coupon
         </button>
       </div>
@@ -126,12 +141,15 @@ export default function AdminCoupons() {
                       : `$${(c.discount_value / 100).toFixed(2)}`}
                   </td>
                   <td style={{ color: '#9ca3af' }}>
-                    {c.current_uses}{c.max_uses ? ` / ${c.max_uses}` : ''}
+                    {c.current_uses}
+                    {c.max_uses ? ` / ${c.max_uses}` : ''}
                   </td>
                   <td>
-                    {c.tier_restriction
-                      ? <PlanBadge tier={c.tier_restriction} />
-                      : <span style={{ color: '#4b5563', fontSize: 12 }}>any</span>}
+                    {c.tier_restriction ? (
+                      <PlanBadge tier={c.tier_restriction} />
+                    ) : (
+                      <span style={{ color: '#4b5563', fontSize: 12 }}>any</span>
+                    )}
                   </td>
                   <td style={{ color: '#6b7280', fontSize: 12 }}>
                     {c.valid_until ? fmtDate(c.valid_until) : '—'}
@@ -168,14 +186,30 @@ export default function AdminCoupons() {
 
       {/* Create modal */}
       {showCreate && (
-        <div style={{
-          position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.7)',
-          display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 50,
-        }}>
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(0,0,0,0.7)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 50,
+          }}
+        >
           <div className="admin-card" style={{ width: 440 }}>
             <h3 style={{ margin: '0 0 20px', fontSize: 16 }}>Create coupon</h3>
             {error && (
-              <div style={{ marginBottom: 14, padding: '8px 12px', background: '#450a0a', borderRadius: 6, color: '#f87171', fontSize: 13 }}>
+              <div
+                style={{
+                  marginBottom: 14,
+                  padding: '8px 12px',
+                  background: '#450a0a',
+                  borderRadius: 6,
+                  color: '#f87171',
+                  fontSize: 13,
+                }}
+              >
                 {error}
               </div>
             )}
@@ -254,7 +288,13 @@ export default function AdminCoupons() {
               </div>
             </div>
             <div style={{ display: 'flex', gap: 10, marginTop: 20, justifyContent: 'flex-end' }}>
-              <button className="btn btn-ghost" onClick={() => { setShowCreate(false); setError(''); }}>
+              <button
+                className="btn btn-ghost"
+                onClick={() => {
+                  setShowCreate(false);
+                  setError('');
+                }}
+              >
                 Cancel
               </button>
               <button className="btn btn-primary" disabled={saving} onClick={create}>
@@ -275,5 +315,9 @@ function PlanBadge({ tier }) {
 
 function fmtDate(iso) {
   if (!iso) return '—';
-  return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  return new Date(iso).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  });
 }

@@ -10,7 +10,10 @@ export async function POST(req) {
   } catch (err) {
     const status = err.response?.status || 500;
     if (status >= 500) {
-      return NextResponse.json({ error: 'Something went wrong. Please try again.' }, { status: 500 });
+      return NextResponse.json(
+        { error: 'Something went wrong. Please try again.' },
+        { status: 500 },
+      );
     }
   }
 

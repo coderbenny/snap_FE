@@ -49,8 +49,8 @@ export default function ForgotPasswordForm() {
         </div>
         <h1 className="text-2xl font-bold tracking-tight text-foreground">Check your inbox</h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          If <strong>{email}</strong> is registered, you&apos;ll receive a reset link shortly.
-          It expires in 1 hour.
+          If <strong>{email}</strong> is registered, you&apos;ll receive a reset link shortly. It
+          expires in 1 hour.
         </p>
         <Link
           href="/login"

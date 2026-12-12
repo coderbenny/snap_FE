@@ -11,7 +11,10 @@ export async function POST(req) {
     // Backend returns 200 regardless — propagate real errors only.
     const status = err.response?.status || 500;
     if (status >= 500) {
-      return NextResponse.json({ error: 'Something went wrong. Please try again.' }, { status: 500 });
+      return NextResponse.json(
+        { error: 'Something went wrong. Please try again.' },
+        { status: 500 },
+      );
     }
   }
 

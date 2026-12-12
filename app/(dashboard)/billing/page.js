@@ -22,22 +22,21 @@ async function getData(accessToken) {
     userEmail: meRes?.data?.email ?? '',
     fileTransferAddon: meRes?.data?.file_transfer_addon ?? false,
     plans: plansRes?.data?.plans ?? [],
-    fileTransferAddonInfo: ftAddon,   // { id, name, description, type, price_usd_cents }
+    fileTransferAddonInfo: ftAddon, // { id, name, description, type, price_usd_cents }
   };
 }
 
 export default async function BillingPage() {
   const session = await getIronSession(cookies(), sessionOptions);
-  const { currentPlan, userEmail, fileTransferAddon, plans, fileTransferAddonInfo } =
-    await getData(session.accessToken);
+  const { currentPlan, userEmail, fileTransferAddon, plans, fileTransferAddonInfo } = await getData(
+    session.accessToken,
+  );
 
   return (
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-foreground">Billing</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Manage your plan and payment details.
-        </p>
+        <p className="mt-1 text-sm text-muted-foreground">Manage your plan and payment details.</p>
       </div>
 
       <PaystackCheckout

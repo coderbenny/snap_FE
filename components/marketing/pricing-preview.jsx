@@ -79,20 +79,28 @@ export default function PricingPreview() {
               )}
 
               <div className="mb-6">
-                <h3 className={`font-semibold ${tier.badge ? 'text-primary-foreground' : 'text-foreground'}`}>
+                <h3
+                  className={`font-semibold ${tier.badge ? 'text-primary-foreground' : 'text-foreground'}`}
+                >
                   {tier.name}
                 </h3>
                 <div className="mt-2 flex items-baseline gap-1">
-                  <span className={`text-4xl font-bold ${tier.badge ? 'text-primary-foreground' : 'text-foreground'}`}>
+                  <span
+                    className={`text-4xl font-bold ${tier.badge ? 'text-primary-foreground' : 'text-foreground'}`}
+                  >
                     {tier.price}
                   </span>
                   {tier.period && (
-                    <span className={`text-sm ${tier.badge ? 'text-primary-foreground/70' : 'text-muted-foreground'}`}>
+                    <span
+                      className={`text-sm ${tier.badge ? 'text-primary-foreground/70' : 'text-muted-foreground'}`}
+                    >
                       {tier.period}
                     </span>
                   )}
                 </div>
-                <p className={`mt-2 text-sm ${tier.badge ? 'text-primary-foreground/80' : 'text-muted-foreground'}`}>
+                <p
+                  className={`mt-2 text-sm ${tier.badge ? 'text-primary-foreground/80' : 'text-muted-foreground'}`}
+                >
                   {tier.description}
                 </p>
               </div>
@@ -100,7 +108,9 @@ export default function PricingPreview() {
               <ul className="mb-8 flex-1 space-y-3">
                 {tier.features.map((f) => (
                   <li key={f} className="flex items-start gap-2 text-sm">
-                    <Check className={`mt-0.5 size-4 shrink-0 ${tier.badge ? 'text-primary-foreground' : 'text-primary'}`} />
+                    <Check
+                      className={`mt-0.5 size-4 shrink-0 ${tier.badge ? 'text-primary-foreground' : 'text-primary'}`}
+                    />
                     <span className={tier.badge ? 'text-primary-foreground/90' : 'text-foreground'}>
                       {f}
                     </span>
@@ -108,11 +118,7 @@ export default function PricingPreview() {
                 ))}
               </ul>
 
-              <Button
-                variant={tier.badge ? 'secondary' : tier.variant}
-                className="w-full"
-                asChild
-              >
+              <Button variant={tier.badge ? 'secondary' : tier.variant} className="w-full" asChild>
                 <Link href={tier.href}>{tier.cta}</Link>
               </Button>
             </div>

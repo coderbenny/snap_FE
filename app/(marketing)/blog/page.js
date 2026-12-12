@@ -14,7 +14,9 @@ export default function BlogPage() {
     <main className="py-20 sm:py-28">
       <div className="mx-auto max-w-2xl px-4 sm:px-6">
         <h1 className="text-4xl font-bold tracking-tight text-foreground">Blog</h1>
-        <p className="mt-3 text-muted-foreground">News, updates, and thoughts from the Snapit team.</p>
+        <p className="mt-3 text-muted-foreground">
+          News, updates, and thoughts from the Snapit team.
+        </p>
 
         <div className="mt-12 space-y-10">
           {posts.map((post) => (

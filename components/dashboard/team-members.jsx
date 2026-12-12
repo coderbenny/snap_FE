@@ -8,7 +8,11 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 
 const ROLE_ICONS = { owner: Crown, admin: Shield, member: User };
-const ROLE_COLORS = { owner: 'text-yellow-500', admin: 'text-blue-500', member: 'text-muted-foreground' };
+const ROLE_COLORS = {
+  owner: 'text-yellow-500',
+  admin: 'text-blue-500',
+  member: 'text-muted-foreground',
+};
 
 function RoleBadge({ role }) {
   const Icon = ROLE_ICONS[role] || User;
@@ -48,7 +52,10 @@ export default function TeamMembers({ teamId, currentUserId, currentRole }) {
         body: JSON.stringify({ email }),
       });
       const data = await res.json();
-      if (!res.ok) { setInviteError(data.error || 'Invite failed'); return; }
+      if (!res.ok) {
+        setInviteError(data.error || 'Invite failed');
+        return;
+      }
       setInviteToken(data.invite_token);
       setEmail('');
     } catch {
@@ -121,7 +128,9 @@ export default function TeamMembers({ teamId, currentUserId, currentRole }) {
 
           <form onSubmit={handleInvite} className="flex gap-2">
             <div className="flex-1">
-              <Label htmlFor="invite-email" className="sr-only">Email address</Label>
+              <Label htmlFor="invite-email" className="sr-only">
+                Email address
+              </Label>
               <Input
                 id="invite-email"
                 type="email"
@@ -137,14 +146,13 @@ export default function TeamMembers({ teamId, currentUserId, currentRole }) {
             </Button>
           </form>
 
-          {inviteError && (
-            <p className="mt-2 text-sm text-destructive">{inviteError}</p>
-          )}
+          {inviteError && <p className="mt-2 text-sm text-destructive">{inviteError}</p>}
 
           {inviteToken && (
             <div className="mt-4 rounded-lg border border-border bg-muted/50 p-3">
               <p className="mb-2 text-xs text-muted-foreground">
-                Email delivery isn&apos;t configured yet — share this link directly with the invitee:
+                Email delivery isn&apos;t configured yet — share this link directly with the
+                invitee:
               </p>
               <div className="flex items-center gap-2">
                 <code className="flex-1 truncate rounded bg-muted px-2 py-1 text-xs text-foreground">
@@ -154,7 +162,11 @@ export default function TeamMembers({ teamId, currentUserId, currentRole }) {
                   onClick={copyInviteLink}
                   className="flex size-7 shrink-0 items-center justify-center rounded-md border border-border text-muted-foreground hover:bg-muted"
                 >
-                  {copied ? <Check className="size-3.5 text-green-500" /> : <Copy className="size-3.5" />}
+                  {copied ? (
+                    <Check className="size-3.5 text-green-500" />
+                  ) : (
+                    <Copy className="size-3.5" />
+                  )}
                 </button>
               </div>
               <p className="mt-1.5 text-xs text-muted-foreground">Expires in 7 days.</p>

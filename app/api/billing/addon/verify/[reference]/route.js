@@ -14,9 +14,7 @@ export async function GET(req, { params }) {
   const { reference } = await params;
 
   try {
-    const res = await authedApi(session.accessToken).get(
-      `/billing/addon/verify/${reference}`,
-    );
+    const res = await authedApi(session.accessToken).get(`/billing/addon/verify/${reference}`);
     return NextResponse.json(res.data);
   } catch (err) {
     const status = err.response?.status || 500;

@@ -14,7 +14,9 @@ export default function AdminSystem() {
       .finally(() => setLoading(false));
   }, []);
 
-  useEffect(() => { refresh(); }, [refresh]);
+  useEffect(() => {
+    refresh();
+  }, [refresh]);
 
   return (
     <div>
@@ -44,16 +46,23 @@ export default function AdminSystem() {
                     {key}
                   </span>
                   {val !== 'ok' && val !== 'degraded' && (
-                    <div style={{ fontSize: 11, color: '#f87171', marginTop: 4, fontFamily: 'monospace' }}>
+                    <div
+                      style={{
+                        fontSize: 11,
+                        color: '#f87171',
+                        marginTop: 4,
+                        fontFamily: 'monospace',
+                      }}
+                    >
                       {val}
                     </div>
                   )}
                 </div>
-                <span className={`badge ${
-                  val === 'ok' ? 'badge-green'
-                  : val === 'degraded' ? 'badge-yellow'
-                  : 'badge-red'
-                }`}>
+                <span
+                  className={`badge ${
+                    val === 'ok' ? 'badge-green' : val === 'degraded' ? 'badge-yellow' : 'badge-red'
+                  }`}
+                >
                   {val === 'ok' ? 'OK' : val === 'degraded' ? 'Degraded' : 'Error'}
                 </span>
               </div>

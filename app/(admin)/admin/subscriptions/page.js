@@ -21,7 +21,9 @@ export default function AdminSubscriptions() {
       .finally(() => setLoading(false));
   }, [page, statusFilter]);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    load();
+  }, [load]);
 
   function openEdit(sub) {
     setEditing(sub);
@@ -52,7 +54,10 @@ export default function AdminSubscriptions() {
       <div style={{ display: 'flex', gap: 12, marginBottom: 20 }}>
         <select
           value={statusFilter}
-          onChange={(e) => { setStatusFilter(e.target.value); setPage(1); }}
+          onChange={(e) => {
+            setStatusFilter(e.target.value);
+            setPage(1);
+          }}
           style={{ maxWidth: 160 }}
         >
           <option value="">All statuses</option>
@@ -61,7 +66,9 @@ export default function AdminSubscriptions() {
           <option value="cancelled">Cancelled</option>
           <option value="trialing">Trialing</option>
         </select>
-        <button className="btn btn-ghost" onClick={load}>Refresh</button>
+        <button className="btn btn-ghost" onClick={load}>
+          Refresh
+        </button>
       </div>
 
       <div className="admin-card" style={{ padding: 0, overflow: 'hidden' }}>
@@ -84,12 +91,18 @@ export default function AdminSubscriptions() {
               {data?.subscriptions?.map((s) => (
                 <tr key={s.id}>
                   <td style={{ color: '#9ca3af' }}>{s.user_email || s.user_id}</td>
-                  <td><PlanBadge tier={s.tier} /></td>
-                  <td><StatusBadge status={s.status} /></td>
                   <td>
-                    {s.file_transfer_addon
-                      ? <span className="badge badge-green">on</span>
-                      : <span className="badge badge-gray">off</span>}
+                    <PlanBadge tier={s.tier} />
+                  </td>
+                  <td>
+                    <StatusBadge status={s.status} />
+                  </td>
+                  <td>
+                    {s.file_transfer_addon ? (
+                      <span className="badge badge-green">on</span>
+                    ) : (
+                      <span className="badge badge-gray">off</span>
+                    )}
                   </td>
                   <td style={{ color: '#6b7280', fontSize: 12 }}>{fmtDate(s.expires_at)}</td>
                   <td style={{ color: '#4b5563', fontSize: 11 }}>{s.paystack_sub_code || '—'}</td>
@@ -125,10 +138,17 @@ export default function AdminSubscriptions() {
 
       {/* Edit modal */}
       {editing && (
-        <div style={{
-          position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.7)',
-          display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 50,
-        }}>
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(0,0,0,0.7)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 50,
+          }}
+        >
           <div className="admin-card" style={{ width: 400 }}>
             <h3 style={{ margin: '0 0 20px', fontSize: 16 }}>
               Edit subscription — {editing.user_email}
@@ -136,7 +156,10 @@ export default function AdminSubscriptions() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
               <div>
                 <label>Status</label>
-                <select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}>
+                <select
+                  value={form.status}
+                  onChange={(e) => setForm({ ...form, status: e.target.value })}
+                >
                   <option value="active">active</option>
                   <option value="past_due">past_due</option>
                   <option value="cancelled">cancelled</option>
@@ -145,7 +168,10 @@ export default function AdminSubscriptions() {
               </div>
               <div>
                 <label>Tier</label>
-                <select value={form.tier} onChange={(e) => setForm({ ...form, tier: e.target.value })}>
+                <select
+                  value={form.tier}
+                  onChange={(e) => setForm({ ...form, tier: e.target.value })}
+                >
                   <option value="pro">pro</option>
                   <option value="pro_ai">pro_ai</option>
                   <option value="team">team</option>
@@ -170,7 +196,9 @@ export default function AdminSubscriptions() {
               </div>
             </div>
             <div style={{ display: 'flex', gap: 10, marginTop: 20, justifyContent: 'flex-end' }}>
-              <button className="btn btn-ghost" onClick={() => setEditing(null)}>Cancel</button>
+              <button className="btn btn-ghost" onClick={() => setEditing(null)}>
+                Cancel
+              </button>
               <button className="btn btn-primary" disabled={saving} onClick={save}>
                 {saving ? 'Saving…' : 'Save'}
               </button>
@@ -199,5 +227,9 @@ function StatusBadge({ status }) {
 
 function fmtDate(iso) {
   if (!iso) return '—';
-  return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  return new Date(iso).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  });
 }

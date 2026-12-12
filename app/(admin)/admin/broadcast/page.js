@@ -45,21 +45,43 @@ export default function AdminBroadcast() {
     <div>
       <h1 style={{ margin: '0 0 8px', fontSize: 22, fontWeight: 700 }}>Broadcast email</h1>
       <p style={{ color: '#6b7280', fontSize: 14, marginBottom: 24 }}>
-        Send a custom email to a segment of your users. Emails are queued via Celery — check worker logs for delivery status.
+        Send a custom email to a segment of your users. Emails are queued via Celery — check worker
+        logs for delivery status.
       </p>
 
       {error && (
-        <div style={{ marginBottom: 16, padding: '10px 14px', background: '#450a0a', borderRadius: 8, color: '#f87171', fontSize: 13 }}>
+        <div
+          style={{
+            marginBottom: 16,
+            padding: '10px 14px',
+            background: '#450a0a',
+            borderRadius: 8,
+            color: '#f87171',
+            fontSize: 13,
+          }}
+        >
           {error}
         </div>
       )}
       {result && (
-        <div style={{ marginBottom: 16, padding: '10px 14px', background: '#14532d', borderRadius: 8, color: '#4ade80', fontSize: 13 }}>
+        <div
+          style={{
+            marginBottom: 16,
+            padding: '10px 14px',
+            background: '#14532d',
+            borderRadius: 8,
+            color: '#4ade80',
+            fontSize: 13,
+          }}
+        >
           Queued {result.queued} email(s) with subject &quot;{result.subject}&quot;
         </div>
       )}
 
-      <div className="admin-card" style={{ display: 'flex', flexDirection: 'column', gap: 18, maxWidth: 680 }}>
+      <div
+        className="admin-card"
+        style={{ display: 'flex', flexDirection: 'column', gap: 18, maxWidth: 680 }}
+      >
         <div>
           <label>Subject *</label>
           <input
@@ -80,7 +102,8 @@ export default function AdminBroadcast() {
             style={{ fontFamily: 'monospace', fontSize: 12 }}
           />
           <p style={{ margin: '6px 0 0', fontSize: 11, color: '#4b5563' }}>
-            Tip: Use basic HTML — &lt;p&gt;, &lt;strong&gt;, &lt;a&gt;, &lt;ul&gt; etc. The email is sent raw, not wrapped in a template.
+            Tip: Use basic HTML — &lt;p&gt;, &lt;strong&gt;, &lt;a&gt;, &lt;ul&gt; etc. The email is
+            sent raw, not wrapped in a template.
           </p>
         </div>
 
@@ -96,7 +119,15 @@ export default function AdminBroadcast() {
             </select>
           </div>
           <div style={{ display: 'flex', alignItems: 'flex-end', paddingBottom: 2 }}>
-            <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', margin: 0 }}>
+            <label
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 8,
+                cursor: 'pointer',
+                margin: 0,
+              }}
+            >
               <input
                 type="checkbox"
                 checked={verifiedOnly}
@@ -109,8 +140,12 @@ export default function AdminBroadcast() {
         </div>
 
         <div style={{ paddingTop: 4 }}>
-          <button className="btn btn-primary" disabled={sending} onClick={send}
-            style={{ padding: '10px 24px' }}>
+          <button
+            className="btn btn-primary"
+            disabled={sending}
+            onClick={send}
+            style={{ padding: '10px 24px' }}
+          >
             {sending ? 'Queueing…' : 'Send broadcast'}
           </button>
         </div>

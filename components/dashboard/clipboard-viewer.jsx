@@ -1,7 +1,15 @@
 'use client';
 
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { Search, RefreshCw, Loader2, ClipboardList, Zap, ChevronLeft, ChevronRight } from 'lucide-react';
+import {
+  Search,
+  RefreshCw,
+  Loader2,
+  ClipboardList,
+  Zap,
+  ChevronLeft,
+  ChevronRight,
+} from 'lucide-react';
 import Link from 'next/link';
 import { loadKey } from '@/lib/crypto';
 import { decrypt } from '@/lib/crypto';
@@ -57,8 +65,14 @@ export default function ClipboardViewer() {
 
       const res = await fetch(`/api/sync/pull?${params}`);
 
-      if (res.status === 403) { setViewState('upgrade'); return; }
-      if (res.status === 401) { setViewState('error'); return; }
+      if (res.status === 403) {
+        setViewState('upgrade');
+        return;
+      }
+      if (res.status === 401) {
+        setViewState('error');
+        return;
+      }
       if (!res.ok) throw new Error('fetch failed');
 
       const data = await res.json();
@@ -79,7 +93,10 @@ export default function ClipboardViewer() {
   useEffect(() => {
     async function init() {
       const k = await loadKey();
-      if (!k) { setViewState('locked'); return; }
+      if (!k) {
+        setViewState('locked');
+        return;
+      }
       keyRef.current = k;
       await fetchClips(k, null, false);
     }
@@ -87,7 +104,9 @@ export default function ClipboardViewer() {
   }, [fetchClips]);
 
   // Reset to first page whenever the filter changes.
-  useEffect(() => { setPage(0); }, [search, typeFilter]);
+  useEffect(() => {
+    setPage(0);
+  }, [search, typeFilter]);
 
   function handleUnlock(key) {
     keyRef.current = key;

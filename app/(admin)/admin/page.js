@@ -30,12 +30,27 @@ export default function AdminOverview() {
       <h1 style={{ margin: '0 0 24px', fontSize: 22, fontWeight: 700 }}>Overview</h1>
 
       {/* Stat cards */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px,1fr))', gap: 16, marginBottom: 32 }}>
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fill, minmax(180px,1fr))',
+          gap: 16,
+          marginBottom: 32,
+        }}
+      >
         <StatCard label="Total Users" value={stats?.users?.total ?? '—'} />
         <StatCard label="Active Users" value={stats?.users?.active ?? '—'} />
         <StatCard label="Verified Users" value={stats?.users?.verified ?? '—'} />
-        <StatCard label="Active Subs" value={stats?.subscriptions?.active ?? '—'} accent="#4ade80" />
-        <StatCard label="Past-Due Subs" value={stats?.subscriptions?.past_due ?? '—'} accent="#f87171" />
+        <StatCard
+          label="Active Subs"
+          value={stats?.subscriptions?.active ?? '—'}
+          accent="#4ade80"
+        />
+        <StatCard
+          label="Past-Due Subs"
+          value={stats?.subscriptions?.past_due ?? '—'}
+          accent="#f87171"
+        />
         <StatCard label="Est. MRR" value={mrr} accent="#60a5fa" />
         <StatCard label="Total Devices" value={stats?.devices?.total ?? '—'} />
       </div>
@@ -63,14 +78,26 @@ export default function AdminOverview() {
         {/* System health */}
         <div className="admin-card">
           <h2 style={{ margin: '0 0 16px', fontSize: 15, fontWeight: 600 }}>System health</h2>
-          {system && Object.entries(system).map(([key, val]) => (
-            <div key={key} style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 0', borderBottom: '1px solid #2a2d3a', fontSize: 13 }}>
-              <span style={{ color: '#9ca3af', textTransform: 'capitalize' }}>{key}</span>
-              <span className={`badge ${val === 'ok' ? 'badge-green' : val === 'degraded' ? 'badge-yellow' : 'badge-red'}`}>
-                {val}
-              </span>
-            </div>
-          ))}
+          {system &&
+            Object.entries(system).map(([key, val]) => (
+              <div
+                key={key}
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  padding: '6px 0',
+                  borderBottom: '1px solid #2a2d3a',
+                  fontSize: 13,
+                }}
+              >
+                <span style={{ color: '#9ca3af', textTransform: 'capitalize' }}>{key}</span>
+                <span
+                  className={`badge ${val === 'ok' ? 'badge-green' : val === 'degraded' ? 'badge-yellow' : 'badge-red'}`}
+                >
+                  {val}
+                </span>
+              </div>
+            ))}
         </div>
       </div>
     </div>

@@ -24,7 +24,10 @@ export default function ResetPasswordForm() {
       <div className="w-full max-w-sm text-center">
         <p className="text-sm text-muted-foreground">
           Invalid reset link.{' '}
-          <Link href="/forgot-password" className="font-medium text-foreground underline-offset-4 hover:underline">
+          <Link
+            href="/forgot-password"
+            className="font-medium text-foreground underline-offset-4 hover:underline"
+          >
             Request a new one
           </Link>
         </p>
@@ -97,7 +100,9 @@ export default function ResetPasswordForm() {
           <Clipboard className="size-6 text-primary" />
         </div>
         <div className="text-center">
-          <h1 className="text-2xl font-bold tracking-tight text-foreground">Choose a new password</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">
+            Choose a new password
+          </h1>
           <p className="mt-1 text-sm text-muted-foreground">Must be at least 8 characters</p>
         </div>
       </div>

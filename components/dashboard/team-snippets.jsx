@@ -54,7 +54,10 @@ function SnippetCard({ snippet, currentUserId, onDelete }) {
           <div className="mt-2 flex flex-wrap items-center gap-2">
             <span className="text-xs text-muted-foreground">{relativeTime}</span>
             {snippet.tags?.map((tag) => (
-              <span key={tag} className="rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground">
+              <span
+                key={tag}
+                className="rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground"
+              >
                 {tag}
               </span>
             ))}
@@ -68,7 +71,11 @@ function SnippetCard({ snippet, currentUserId, onDelete }) {
               title="Copy"
               className="flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
             >
-              {copied ? <Check className="size-3.5 text-green-500" /> : <Copy className="size-3.5" />}
+              {copied ? (
+                <Check className="size-3.5 text-green-500" />
+              ) : (
+                <Copy className="size-3.5" />
+              )}
             </button>
           )}
           {isOwn && (
@@ -145,7 +152,12 @@ export default function TeamSnippets({ teamId, currentUserId }) {
     setSaving(true);
     try {
       const { ciphertext, iv } = await encrypt(keyRef.current, content);
-      const tagList = tags ? tags.split(',').map((t) => t.trim()).filter(Boolean) : null;
+      const tagList = tags
+        ? tags
+            .split(',')
+            .map((t) => t.trim())
+            .filter(Boolean)
+        : null;
 
       const res = await fetch(`/api/teams/${teamId}/snippets`, {
         method: 'POST',
@@ -153,7 +165,10 @@ export default function TeamSnippets({ teamId, currentUserId }) {
         body: JSON.stringify({ title, ciphertext, iv, tags: tagList }),
       });
       const data = await res.json();
-      if (!res.ok) { setFormError(data.error || 'Failed to save snippet'); return; }
+      if (!res.ok) {
+        setFormError(data.error || 'Failed to save snippet');
+        return;
+      }
 
       // Optimistically add to list with decrypted content
       setSnippets((prev) => [{ ...data, content }, ...prev]);
@@ -176,7 +191,9 @@ export default function TeamSnippets({ teamId, currentUserId }) {
     <div className="space-y-4">
       {/* Header */}
       <div className="flex items-center justify-between">
-        <p className="text-xs text-muted-foreground">{snippets.length} shared snippet{snippets.length !== 1 ? 's' : ''}</p>
+        <p className="text-xs text-muted-foreground">
+          {snippets.length} shared snippet{snippets.length !== 1 ? 's' : ''}
+        </p>
         <Button size="sm" variant="outline" onClick={() => setShowForm(!showForm)}>
           <Plus className="mr-1.5 size-3.5" />
           New snippet
@@ -185,7 +202,10 @@ export default function TeamSnippets({ teamId, currentUserId }) {
 
       {/* Create form */}
       {showForm && (
-        <form onSubmit={handleCreate} className="space-y-3 rounded-xl border border-border bg-card p-4">
+        <form
+          onSubmit={handleCreate}
+          className="space-y-3 rounded-xl border border-border bg-card p-4"
+        >
           <h3 className="text-sm font-semibold text-foreground">New shared snippet</h3>
           {formError && <p className="text-sm text-destructive">{formError}</p>}
           <div className="space-y-1.5">
@@ -211,7 +231,10 @@ export default function TeamSnippets({ teamId, currentUserId }) {
             />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="snippet-tags">Tags <span className="text-muted-foreground font-normal">(optional, comma-separated)</span></Label>
+            <Label htmlFor="snippet-tags">
+              Tags{' '}
+              <span className="text-muted-foreground font-normal">(optional, comma-separated)</span>
+            </Label>
             <Input
               id="snippet-tags"
               placeholder="e.g. deploy, bash"
@@ -220,7 +243,9 @@ export default function TeamSnippets({ teamId, currentUserId }) {
             />
           </div>
           <div className="flex justify-end gap-2">
-            <Button type="button" variant="ghost" size="sm" onClick={() => setShowForm(false)}>Cancel</Button>
+            <Button type="button" variant="ghost" size="sm" onClick={() => setShowForm(false)}>
+              Cancel
+            </Button>
             <Button type="submit" size="sm" disabled={saving}>
               {saving && <Loader2 className="mr-2 size-3.5 animate-spin" />}
               Save snippet
@@ -237,12 +262,19 @@ export default function TeamSnippets({ teamId, currentUserId }) {
       ) : snippets.length === 0 ? (
         <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border py-14 text-center">
           <BookOpen className="size-8 text-muted-foreground" />
-          <p className="mt-3 text-sm text-muted-foreground">No shared snippets yet. Create the first one.</p>
+          <p className="mt-3 text-sm text-muted-foreground">
+            No shared snippets yet. Create the first one.
+          </p>
         </div>
       ) : (
         <div className="space-y-2">
           {snippets.map((s) => (
-            <SnippetCard key={s.id} snippet={s} currentUserId={currentUserId} onDelete={handleDelete} />
+            <SnippetCard
+              key={s.id}
+              snippet={s}
+              currentUserId={currentUserId}
+              onDelete={handleDelete}
+            />
           ))}
         </div>
       )}

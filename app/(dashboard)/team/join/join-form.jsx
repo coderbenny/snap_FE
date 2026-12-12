@@ -21,7 +21,10 @@ export default function JoinForm() {
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function handleJoin() {
-    if (!token) { setError('No invite token found in the URL.'); return; }
+    if (!token) {
+      setError('No invite token found in the URL.');
+      return;
+    }
     setState('joining');
     setError('');
     try {

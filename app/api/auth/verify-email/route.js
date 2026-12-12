@@ -10,8 +10,7 @@ export async function POST(req) {
   } catch (err) {
     const status = err.response?.status || 500;
     const message =
-      err.response?.data?.error?.message ||
-      'This verification link is invalid or has expired.';
+      err.response?.data?.error?.message || 'This verification link is invalid or has expired.';
     return NextResponse.json({ error: message }, { status });
   }
 

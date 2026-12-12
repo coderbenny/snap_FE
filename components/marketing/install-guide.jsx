@@ -57,7 +57,8 @@ export default function InstallGuide() {
             <div className="rounded-xl border border-border bg-card p-6 sm:p-8">
               <h3 className="font-semibold text-foreground">Recommended — Homebrew</h3>
               <p className="mt-2 text-sm text-muted-foreground">
-                The fastest way to install and stay updated. Snapit lands in your Applications folder.
+                The fastest way to install and stay updated. Snapit lands in your Applications
+                folder.
               </p>
               <div className="mt-4 space-y-2">
                 <Copyable command="brew tap coderbenny/tap" />
@@ -75,7 +76,8 @@ export default function InstallGuide() {
               <h3 className="font-semibold text-foreground">Or download the DMG</h3>
               <ol className="mt-4 space-y-4">
                 <Step n={1}>
-                  Download the latest <code className="font-mono">.dmg</code> from the releases page.
+                  Download the latest <code className="font-mono">.dmg</code> from the releases
+                  page.
                 </Step>
                 <Step n={2}>Open it and drag Snapit into your Applications folder.</Step>
                 <Step n={3}>
@@ -102,8 +104,8 @@ export default function InstallGuide() {
               <h3 className="font-semibold text-foreground">Install from the ZIP</h3>
               <ol className="mt-4 space-y-4">
                 <Step n={1}>
-                  Download <code className="font-mono">Snapit-Windows-&lt;version&gt;.zip</code> from
-                  the releases page.
+                  Download <code className="font-mono">Snapit-Windows-&lt;version&gt;.zip</code>{' '}
+                  from the releases page.
                 </Step>
                 <Step n={2}>
                   Extract <strong className="text-foreground">all files</strong> into a folder (for

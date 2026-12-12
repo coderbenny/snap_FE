@@ -15,12 +15,18 @@ function planHighlight(tier) {
   return tier === 'pro';
 }
 
-export default function PaystackCheckout({ currentPlan, plans, userEmail, fileTransferAddon, fileTransferAddonInfo }) {
+export default function PaystackCheckout({
+  currentPlan,
+  plans,
+  userEmail,
+  fileTransferAddon,
+  fileTransferAddonInfo,
+}) {
   const [paystackReady, setPaystackReady] = useState(false);
-  const [loading, setLoading] = useState(null);   // tier string while in flight
+  const [loading, setLoading] = useState(null); // tier string while in flight
   const [addonLoading, setAddonLoading] = useState(false);
   const [portalLoading, setPortalLoading] = useState(false);
-  const [newPlan, setNewPlan] = useState(null);   // optimistic tier after payment
+  const [newPlan, setNewPlan] = useState(null); // optimistic tier after payment
   const [trialMessage, setTrialMessage] = useState(null); // set for free-coupon activations
   const [addonActive, setAddonActive] = useState(fileTransferAddon);
   const [error, setError] = useState(null);
@@ -28,7 +34,7 @@ export default function PaystackCheckout({ currentPlan, plans, userEmail, fileTr
   const [couponOpen, setCouponOpen] = useState(false);
   const [couponInput, setCouponInput] = useState('');
   const [couponLoading, setCouponLoading] = useState(false);
-  const [couponResult, setCouponResult] = useState(null);  // validated coupon data
+  const [couponResult, setCouponResult] = useState(null); // validated coupon data
   const [couponError, setCouponError] = useState(null);
 
   const activePlan = newPlan ?? currentPlan;
@@ -112,7 +118,7 @@ export default function PaystackCheckout({ currentPlan, plans, userEmail, fileTr
         setNewPlan(payload.tier ?? tier);
         setTrialMessage(
           `Your free month on the ${(payload.tier ?? tier).replace('_', ' ')} plan is active. ` +
-          `It expires in 30 days — you'll be prompted to add a payment method to continue.`
+            `It expires in 30 days — you'll be prompted to add a payment method to continue.`,
         );
         setLoading(null);
         return;
@@ -133,9 +139,7 @@ export default function PaystackCheckout({ currentPlan, plans, userEmail, fileTr
           // Step 3 — verify server-side once Paystack reports success.
           onSuccess: async (transaction) => {
             try {
-              const verifyRes = await fetch(
-                `/api/billing/verify/${transaction.reference}`
-              );
+              const verifyRes = await fetch(`/api/billing/verify/${transaction.reference}`);
               if (verifyRes.ok) {
                 const { tier: confirmedTier } = await verifyRes.json();
                 setNewPlan(confirmedTier ?? tier);
@@ -190,9 +194,7 @@ export default function PaystackCheckout({ currentPlan, plans, userEmail, fileTr
           accessCode: access_code,
           onSuccess: async (transaction) => {
             try {
-              const verifyRes = await fetch(
-                `/api/billing/addon/verify/${transaction.reference}`
-              );
+              const verifyRes = await fetch(`/api/billing/addon/verify/${transaction.reference}`);
               if (verifyRes.ok) setAddonActive(true);
             } finally {
               setAddonLoading(false);
@@ -232,14 +234,13 @@ export default function PaystackCheckout({ currentPlan, plans, userEmail, fileTr
 
   return (
     <div className="space-y-8">
-
       {/* Success banner */}
       {newPlan && !trialMessage && (
         <div className="flex items-center gap-3 rounded-xl border border-green-200 bg-green-50 p-4 text-green-800 dark:border-green-800 dark:bg-green-950/40 dark:text-green-300">
           <Check className="size-5 shrink-0" />
           <p className="text-sm font-medium">
-            You&apos;re now on the{' '}
-            <span className="capitalize">{newPlan.replace('_', ' ')}</span> plan. Welcome aboard!
+            You&apos;re now on the <span className="capitalize">{newPlan.replace('_', ' ')}</span>{' '}
+            plan. Welcome aboard!
           </p>
         </div>
       )}
@@ -269,9 +270,7 @@ export default function PaystackCheckout({ currentPlan, plans, userEmail, fileTr
             <div>
               <p className="text-sm font-medium text-foreground capitalize">
                 Current plan:{' '}
-                <span className="text-primary">
-                  {activePlan?.replace('_', ' ') || 'Free'}
-                </span>
+                <span className="text-primary">{activePlan?.replace('_', ' ') || 'Free'}</span>
               </p>
               <p className="text-xs text-muted-foreground">
                 {isPaid
@@ -286,9 +285,11 @@ export default function PaystackCheckout({ currentPlan, plans, userEmail, fileTr
               disabled={portalLoading}
               className="flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-foreground transition hover:bg-muted disabled:opacity-50"
             >
-              {portalLoading
-                ? <Loader2 className="size-3.5 animate-spin" />
-                : <ExternalLink className="size-3.5" />}
+              {portalLoading ? (
+                <Loader2 className="size-3.5 animate-spin" />
+              ) : (
+                <ExternalLink className="size-3.5" />
+              )}
               Manage billing
             </button>
           )}
@@ -348,9 +349,7 @@ export default function PaystackCheckout({ currentPlan, plans, userEmail, fileTr
                 {couponLoading ? <Loader2 className="size-4 animate-spin" /> : 'Apply'}
               </button>
             </div>
-            {couponError && (
-              <p className="mt-2 text-xs text-destructive">{couponError}</p>
-            )}
+            {couponError && <p className="mt-2 text-xs text-destructive">{couponError}</p>}
           </div>
         )}
 
@@ -369,8 +368,8 @@ export default function PaystackCheckout({ currentPlan, plans, userEmail, fileTr
                   isCurrent
                     ? 'border-primary bg-primary/5 ring-1 ring-primary/30'
                     : highlight
-                    ? 'border-border bg-card ring-1 ring-border/60'
-                    : 'border-border bg-card'
+                      ? 'border-border bg-card ring-1 ring-border/60'
+                      : 'border-border bg-card'
                 }`}
               >
                 {highlight && !isCurrent && (
@@ -385,7 +384,8 @@ export default function PaystackCheckout({ currentPlan, plans, userEmail, fileTr
                 )}
 
                 <p className="text-base font-semibold text-foreground">{plan.name}</p>
-                {couponResult?.valid && couponResult.discounted_price_cents < plan.price_usd_cents ? (
+                {couponResult?.valid &&
+                couponResult.discounted_price_cents < plan.price_usd_cents ? (
                   <div className="mt-1">
                     <span className="text-sm text-muted-foreground line-through">
                       ${(plan.price_usd_cents / 100).toFixed(0)}/mo
@@ -404,7 +404,9 @@ export default function PaystackCheckout({ currentPlan, plans, userEmail, fileTr
                         <span className="text-2xl font-bold text-green-600 dark:text-green-400">
                           ${(couponResult.discounted_price_cents / 100).toFixed(0)}
                         </span>
-                        <span className="text-sm font-normal text-muted-foreground">/first month</span>
+                        <span className="text-sm font-normal text-muted-foreground">
+                          /first month
+                        </span>
                       </div>
                     )}
                   </div>
@@ -456,7 +458,8 @@ export default function PaystackCheckout({ currentPlan, plans, userEmail, fileTr
         </div>
 
         <p className="mt-4 text-center text-xs text-muted-foreground">
-          Payments processed securely by Paystack. Cancel anytime from &quot;Manage billing&quot; above.
+          Payments processed securely by Paystack. Cancel anytime from &quot;Manage billing&quot;
+          above.
         </p>
       </div>
 

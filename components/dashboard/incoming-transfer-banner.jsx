@@ -3,7 +3,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { Download, Loader2, X } from 'lucide-react';
 
-import { receiveFile, cancelTransfer, getBrowserDeviceId, registerBrowserDevice } from '@/lib/transfer-client';
+import {
+  receiveFile,
+  cancelTransfer,
+  getBrowserDeviceId,
+  registerBrowserDevice,
+} from '@/lib/transfer-client';
 
 function formatSize(bytes) {
   if (bytes < 1024) return `${bytes} B`;
@@ -21,7 +26,9 @@ export default function IncomingTransferBanner() {
   // Register this browser as a device once on mount so it appears in the
   // device picker on other platforms and can be targeted for transfers.
   useEffect(() => {
-    registerBrowserDevice().catch(() => {/* non-fatal */});
+    registerBrowserDevice().catch(() => {
+      /* non-fatal */
+    });
   }, []);
 
   // ── SSE connection ─────────────────────────────────────────────────────
@@ -45,16 +52,18 @@ export default function IncomingTransferBanner() {
             fileSize: data.file_size,
             senderDeviceName: data.sender_device_name,
           });
-        } catch { /* ignore malformed payload */ }
+        } catch {
+          /* ignore malformed payload */
+        }
       });
 
       es.addEventListener('transfer_cancelled', (e) => {
         try {
           const { session_id } = JSON.parse(e.data);
-          setIncoming((prev) =>
-            prev?.sessionId === session_id ? null : prev
-          );
-        } catch { /* ignore */ }
+          setIncoming((prev) => (prev?.sessionId === session_id ? null : prev));
+        } catch {
+          /* ignore */
+        }
       });
 
       es.onerror = () => {
@@ -78,15 +87,10 @@ export default function IncomingTransferBanner() {
     setAccepting(true);
     setError(null);
     try {
-      await receiveFile(
-        incoming.sessionId,
-        incoming.fileName,
-        incoming.fileSize,
-        {
-          onProgress: (p) => setProgress(p),
-          onError: (msg) => setError(msg),
-        },
-      );
+      await receiveFile(incoming.sessionId, incoming.fileName, incoming.fileSize, {
+        onProgress: (p) => setProgress(p),
+        onError: (msg) => setError(msg),
+      });
       setIncoming(null);
     } catch (err) {
       setError(err.message || 'Transfer failed');
@@ -98,7 +102,11 @@ export default function IncomingTransferBanner() {
 
   async function handleDecline() {
     if (!incoming) return;
-    try { await cancelTransfer(incoming.sessionId); } catch { /* ignore */ }
+    try {
+      await cancelTransfer(incoming.sessionId);
+    } catch {
+      /* ignore */
+    }
     setIncoming(null);
     setError(null);
   }
@@ -114,16 +122,17 @@ export default function IncomingTransferBanner() {
           </div>
           <div className="min-w-0">
             <p className="text-sm font-semibold text-foreground">Incoming file</p>
-            <p className="text-xs text-muted-foreground">
-              From {incoming.senderDeviceName}
-            </p>
+            <p className="text-xs text-muted-foreground">From {incoming.senderDeviceName}</p>
             <p className="mt-0.5 truncate text-xs font-medium text-foreground">
               {incoming.fileName} &bull; {formatSize(incoming.fileSize)}
             </p>
           </div>
         </div>
         {!accepting && (
-          <button onClick={handleDecline} className="shrink-0 text-muted-foreground hover:text-foreground">
+          <button
+            onClick={handleDecline}
+            className="shrink-0 text-muted-foreground hover:text-foreground"
+          >
             <X className="size-4" />
           </button>
         )}
@@ -137,15 +146,11 @@ export default function IncomingTransferBanner() {
               style={{ width: `${Math.round(progress * 100)}%` }}
             />
           </div>
-          <p className="text-right text-xs text-muted-foreground">
-            {Math.round(progress * 100)}%
-          </p>
+          <p className="text-right text-xs text-muted-foreground">{Math.round(progress * 100)}%</p>
         </div>
       )}
 
-      {error && (
-        <p className="mt-2 text-xs text-destructive">{error}</p>
-      )}
+      {error && <p className="mt-2 text-xs text-destructive">{error}</p>}
 
       {!accepting && !error && (
         <div className="mt-3 flex justify-end gap-2">

@@ -17,13 +17,13 @@ const FEATURES = [
     icon: Shield,
     title: 'End-to-end encrypted',
     description:
-      'Your clipboard is encrypted on-device before it ever leaves. We store ciphertext - even we can\'t read your data.',
+      "Your clipboard is encrypted on-device before it ever leaves. We store ciphertext - even we can't read your data.",
   },
   {
     icon: Search,
     title: 'Instant search',
     description:
-      'Find anything you\'ve ever copied in milliseconds. Full-text search across your entire clipboard history.',
+      "Find anything you've ever copied in milliseconds. Full-text search across your entire clipboard history.",
   },
   {
     icon: Tag,
@@ -48,14 +48,17 @@ export default function Features() {
             Everything your clipboard should be
           </h2>
           <p className="mt-4 text-muted-foreground">
-            Snapit works silently in the background, capturing everything - so you never have
-            to think about it.
+            Snapit works silently in the background, capturing everything - so you never have to
+            think about it.
           </p>
         </div>
 
         <div className="mt-16 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map(({ icon: Icon, title, description }) => (
-            <div key={title} className="group rounded-xl border border-border p-6 transition-colors hover:bg-muted/50">
+            <div
+              key={title}
+              className="group rounded-xl border border-border p-6 transition-colors hover:bg-muted/50"
+            >
               <div className="mb-4 inline-flex size-10 items-center justify-center rounded-lg bg-primary/10">
                 <Icon className="size-5 text-primary" />
               </div>

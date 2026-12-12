@@ -16,11 +16,16 @@ import { Button } from '@/components/ui/button';
 
 function platformIcon(platform) {
   switch (platform) {
-    case 'macos':    return <Monitor className="size-5 text-muted-foreground" />;
-    case 'windows':  return <LaptopIcon className="size-5 text-muted-foreground" />;
-    case 'ios':      return <Smartphone className="size-5 text-muted-foreground" />;
-    case 'android':  return <Tablet className="size-5 text-muted-foreground" />;
-    default:         return <Globe className="size-5 text-muted-foreground" />;
+    case 'macos':
+      return <Monitor className="size-5 text-muted-foreground" />;
+    case 'windows':
+      return <LaptopIcon className="size-5 text-muted-foreground" />;
+    case 'ios':
+      return <Smartphone className="size-5 text-muted-foreground" />;
+    case 'android':
+      return <Tablet className="size-5 text-muted-foreground" />;
+    default:
+      return <Globe className="size-5 text-muted-foreground" />;
   }
 }
 
@@ -32,13 +37,13 @@ function platformLabel(platform) {
 function timeAgo(iso) {
   if (!iso) return 'Never';
   const diff = Date.now() - new Date(iso).getTime();
-  const mins  = Math.floor(diff / 60000);
+  const mins = Math.floor(diff / 60000);
   const hours = Math.floor(diff / 3600000);
-  const days  = Math.floor(diff / 86400000);
-  if (mins  < 2)  return 'Just now';
-  if (mins  < 60) return `${mins}m ago`;
+  const days = Math.floor(diff / 86400000);
+  if (mins < 2) return 'Just now';
+  if (mins < 60) return `${mins}m ago`;
   if (hours < 24) return `${hours}h ago`;
-  if (days  === 1) return 'Yesterday';
+  if (days === 1) return 'Yesterday';
   return new Date(iso).toLocaleDateString();
 }
 
@@ -63,9 +68,7 @@ function DeviceRow({ device, onRevoke, revoking }) {
         </div>
         <p className="mt-0.5 text-xs text-muted-foreground">
           Last seen {timeAgo(device.last_seen_at)}
-          {device.created_at && (
-            <> · Added {new Date(device.created_at).toLocaleDateString()}</>
-          )}
+          {device.created_at && <> · Added {new Date(device.created_at).toLocaleDateString()}</>}
         </p>
       </div>
 
@@ -84,10 +87,10 @@ function DeviceRow({ device, onRevoke, revoking }) {
 }
 
 export default function DevicesPanel() {
-  const [devices, setDevices]       = useState([]);
-  const [loading, setLoading]       = useState(true);
-  const [error, setError]           = useState('');
-  const [revoking, setRevoking]     = useState(null);
+  const [devices, setDevices] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [revoking, setRevoking] = useState(null);
   const [confirming, setConfirming] = useState(null); // { id, name }
 
   const load = useCallback(async () => {
@@ -96,7 +99,10 @@ export default function DevicesPanel() {
     try {
       const res = await fetch('/api/devices');
       const data = await res.json();
-      if (!res.ok) { setError(data.error || 'Failed to load devices'); return; }
+      if (!res.ok) {
+        setError(data.error || 'Failed to load devices');
+        return;
+      }
       setDevices(data.devices ?? []);
     } catch {
       setError('Could not reach the server. Try refreshing.');
@@ -105,7 +111,9 @@ export default function DevicesPanel() {
     }
   }, []);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    load();
+  }, [load]);
 
   async function handleRevoke(deviceId) {
     setRevoking(deviceId);
@@ -178,20 +186,14 @@ export default function DevicesPanel() {
             <Button variant="outline" size="sm" onClick={() => setConfirming(null)}>
               Cancel
             </Button>
-            <Button
-              variant="destructive"
-              size="sm"
-              onClick={() => handleRevoke(confirming.id)}
-            >
+            <Button variant="destructive" size="sm" onClick={() => handleRevoke(confirming.id)}>
               Revoke
             </Button>
           </div>
         </div>
       )}
 
-      {error && (
-        <p className="text-sm text-destructive">{error}</p>
-      )}
+      {error && <p className="text-sm text-destructive">{error}</p>}
 
       {devices.map((device) => (
         <DeviceRow
@@ -203,8 +205,8 @@ export default function DevicesPanel() {
       ))}
 
       <p className="pt-1 text-xs text-muted-foreground">
-        {devices.length} device{devices.length !== 1 ? 's' : ''} connected ·{' '}
-        Revoking a device signs it out immediately.
+        {devices.length} device{devices.length !== 1 ? 's' : ''} connected · Revoking a device signs
+        it out immediately.
       </p>
     </div>
   );

@@ -13,13 +13,15 @@ export default async function AdminLayout({ children }) {
 
   return (
     <div style={{ display: 'flex', minHeight: '100vh', background: '#0f1117' }}>
-      <nav style={{
-        width: 220,
-        background: '#1a1d27',
-        borderRight: '1px solid #2a2d3a',
-        padding: '24px 0',
-        flexShrink: 0,
-      }}>
+      <nav
+        style={{
+          width: 220,
+          background: '#1a1d27',
+          borderRight: '1px solid #2a2d3a',
+          padding: '24px 0',
+          flexShrink: 0,
+        }}
+      >
         <div style={{ padding: '0 20px 24px', borderBottom: '1px solid #2a2d3a' }}>
           <span style={{ fontWeight: 700, fontSize: 15, color: '#fff', letterSpacing: '0.5px' }}>
             Snapit Admin

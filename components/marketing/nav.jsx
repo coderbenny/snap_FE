@@ -69,10 +69,14 @@ export default function Nav() {
               ))}
               <div className="mt-4 flex flex-col gap-2 border-t border-border pt-4">
                 <Button variant="outline" asChild>
-                  <Link href="/login" onClick={() => setOpen(false)}>Sign in</Link>
+                  <Link href="/login" onClick={() => setOpen(false)}>
+                    Sign in
+                  </Link>
                 </Button>
                 <Button asChild>
-                  <Link href="/download" onClick={() => setOpen(false)}>Download free</Link>
+                  <Link href="/download" onClick={() => setOpen(false)}>
+                    Download free
+                  </Link>
                 </Button>
               </div>
             </nav>

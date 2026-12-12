@@ -47,7 +47,13 @@ const TIERS = [
 
 const FEATURES = [
   { label: 'Local clipboard history', free: true, pro: true, proAi: true, team: true },
-  { label: 'History retention', free: '30 days', pro: 'Unlimited', proAi: 'Unlimited', team: 'Unlimited' },
+  {
+    label: 'History retention',
+    free: '30 days',
+    pro: 'Unlimited',
+    proAi: 'Unlimited',
+    team: 'Unlimited',
+  },
   { label: 'Devices', free: '1', pro: '5', proAi: '5', team: 'Unlimited' },
   { label: 'Cross-device sync', free: false, pro: true, proAi: true, team: true },
   { label: 'File transfer (any device)', free: false, pro: true, proAi: true, team: true },
@@ -120,7 +126,9 @@ export default function PricingTable() {
           <div
             key={tier.name}
             className={`relative flex flex-col rounded-xl border p-6 ${
-              tier.highlight ? 'border-primary bg-primary text-primary-foreground shadow-md' : 'border-border bg-card'
+              tier.highlight
+                ? 'border-primary bg-primary text-primary-foreground shadow-md'
+                : 'border-border bg-card'
             }`}
           >
             {tier.badge && (
@@ -128,20 +136,28 @@ export default function PricingTable() {
                 {tier.badge}
               </Badge>
             )}
-            <h3 className={`font-semibold ${tier.highlight ? 'text-primary-foreground' : 'text-foreground'}`}>
+            <h3
+              className={`font-semibold ${tier.highlight ? 'text-primary-foreground' : 'text-foreground'}`}
+            >
               {tier.name}
             </h3>
             <div className="mt-3 flex items-baseline gap-1">
-              <span className={`text-3xl font-bold ${tier.highlight ? 'text-primary-foreground' : 'text-foreground'}`}>
+              <span
+                className={`text-3xl font-bold ${tier.highlight ? 'text-primary-foreground' : 'text-foreground'}`}
+              >
                 {displayPrice(tier)}
               </span>
               {tier.monthlyPrice > 0 && (
-                <span className={`text-xs ${tier.highlight ? 'text-primary-foreground/70' : 'text-muted-foreground'}`}>
+                <span
+                  className={`text-xs ${tier.highlight ? 'text-primary-foreground/70' : 'text-muted-foreground'}`}
+                >
                   {tier.priceSuffix ?? ''}/mo{annual ? ' billed annually' : ''}
                 </span>
               )}
             </div>
-            <p className={`mt-2 text-sm ${tier.highlight ? 'text-primary-foreground/80' : 'text-muted-foreground'}`}>
+            <p
+              className={`mt-2 text-sm ${tier.highlight ? 'text-primary-foreground/80' : 'text-muted-foreground'}`}
+            >
               {tier.description}
             </p>
             <Button
@@ -172,10 +188,18 @@ export default function PricingTable() {
             {FEATURES.map((f, i) => (
               <tr key={f.label} className={i % 2 === 0 ? 'bg-background' : 'bg-muted/30'}>
                 <td className="py-3 pl-6 pr-4 text-muted-foreground">{f.label}</td>
-                <td className="px-4 py-3 text-center"><Cell value={f.free} /></td>
-                <td className="px-4 py-3 text-center"><Cell value={f.pro} /></td>
-                <td className="px-4 py-3 text-center"><Cell value={f.proAi} /></td>
-                <td className="px-4 py-3 text-center"><Cell value={f.team} /></td>
+                <td className="px-4 py-3 text-center">
+                  <Cell value={f.free} />
+                </td>
+                <td className="px-4 py-3 text-center">
+                  <Cell value={f.pro} />
+                </td>
+                <td className="px-4 py-3 text-center">
+                  <Cell value={f.proAi} />
+                </td>
+                <td className="px-4 py-3 text-center">
+                  <Cell value={f.team} />
+                </td>
               </tr>
             ))}
           </tbody>

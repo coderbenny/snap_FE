@@ -71,16 +71,15 @@ export default function RegisterForm() {
           </div>
           <div className="text-center">
             <h1 className="text-2xl font-bold tracking-tight text-foreground">Check your inbox</h1>
-            <p className="mt-1 text-sm text-muted-foreground">
-              We sent a verification link to
-            </p>
+            <p className="mt-1 text-sm text-muted-foreground">We sent a verification link to</p>
             <p className="mt-0.5 text-sm font-medium text-foreground">{registeredEmail}</p>
           </div>
         </div>
 
         <div className="space-y-3">
           <p className="text-center text-xs text-muted-foreground">
-            Click the link to activate your account, then sign in. Don&apos;t see it? Check your spam folder.
+            Click the link to activate your account, then sign in. Don&apos;t see it? Check your
+            spam folder.
           </p>
 
           {resendSent ? (

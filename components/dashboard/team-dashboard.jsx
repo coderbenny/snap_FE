@@ -31,7 +31,10 @@ function CreateTeamForm({ onCreate }) {
         body: JSON.stringify({ name }),
       });
       const data = await res.json();
-      if (!res.ok) { setError(data.error || 'Failed to create team'); return; }
+      if (!res.ok) {
+        setError(data.error || 'Failed to create team');
+        return;
+      }
       onCreate(data);
     } catch {
       setError('Something went wrong. Try again.');
@@ -81,8 +84,14 @@ export default function TeamDashboard({ userId }) {
   useEffect(() => {
     async function init() {
       const res = await fetch('/api/teams');
-      if (res.status === 403) { setViewState('upgrade'); return; }
-      if (!res.ok) { setViewState('no-team'); return; }
+      if (res.status === 403) {
+        setViewState('upgrade');
+        return;
+      }
+      if (!res.ok) {
+        setViewState('no-team');
+        return;
+      }
       const data = await res.json();
       const list = data.teams || [];
       setTeams(list);
@@ -149,7 +158,9 @@ export default function TeamDashboard({ userId }) {
               className="rounded-md border border-input bg-transparent px-3 py-1.5 text-sm font-semibold text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
             >
               {teams.map((t) => (
-                <option key={t.id} value={t.id}>{t.name}</option>
+                <option key={t.id} value={t.id}>
+                  {t.name}
+                </option>
               ))}
             </select>
           ) : (
@@ -163,7 +174,10 @@ export default function TeamDashboard({ userId }) {
         <Button
           size="sm"
           variant="outline"
-          onClick={() => { setTeams([]); setViewState('no-team'); }}
+          onClick={() => {
+            setTeams([]);
+            setViewState('no-team');
+          }}
         >
           <Plus className="mr-1.5 size-3.5" />
           New team
@@ -190,15 +204,9 @@ export default function TeamDashboard({ userId }) {
 
       {/* Tab content */}
       {activeTab === 'members' && selectedTeam && (
-        <TeamMembers
-          teamId={selectedId}
-          currentUserId={userId}
-          currentRole={selectedTeam.role}
-        />
+        <TeamMembers teamId={selectedId} currentUserId={userId} currentRole={selectedTeam.role} />
       )}
-      {activeTab === 'snippets' && (
-        <TeamSnippets teamId={selectedId} currentUserId={userId} />
-      )}
+      {activeTab === 'snippets' && <TeamSnippets teamId={selectedId} currentUserId={userId} />}
     </div>
   );
 }

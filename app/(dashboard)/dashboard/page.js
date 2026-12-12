@@ -87,7 +87,7 @@ export default async function DashboardPage() {
 
   let plan = 'free';
   let deviceCount = 0;
-  let clipCount = null;   // null = not yet fetched / not accessible
+  let clipCount = null; // null = not yet fetched / not accessible
   let recentClips = [];
 
   // Always fetch profile + devices (handles token refresh transparently).
